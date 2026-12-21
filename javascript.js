@@ -6,3 +6,11 @@ for (let i = 1; i <= 16 * 16; i++) {
   gridCell.textContent = i;
   container.appendChild(gridCell);
 }
+
+const cells = document.querySelectorAll(".cell");
+
+cells.forEach((cell) => {
+  cell.addEventListener("mouseover", (event) => {
+    event.target.style.backgroundColor = "orange";
+  });
+});
