@@ -22,7 +22,6 @@ function generateGrid(size) {
     const gridCell = document.createElement("div");
     gridCell.classList.add("cell");
     let newsize = (1 / size) * 100;
-    console.log(newsize);
     gridCell.style.flex = `0 0 ${newsize}%`;
     container.appendChild(gridCell);
   }
