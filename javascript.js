@@ -1,6 +1,14 @@
 const container = document.querySelector("#container");
 const gridSizeBtn = document.querySelector("button");
 
+function toNumberIfValid(str) {
+  if (typeof str !== "string" || str.trim() === "") {
+    return str;
+  }
+  const num = Number(str);
+  return Number.isInteger(num) ? num : 0;
+}
+
 function colourCell(cell) {
   let bg = window.getComputedStyle(cell).backgroundColor;
   let newColour;
@@ -28,8 +36,12 @@ function generateGrid(size) {
 }
 
 gridSizeBtn.addEventListener("click", () => {
-  let gridSize = prompt("Enter a new grid size (max 100)");
-  if (!gridSize) return;
+  let userGridSize = prompt("Enter a new grid size (max 100)");
+  gridSize = toNumberIfValid(userGridSize);
+  if (gridSize < 1 || gridSize > 100) {
+    alert("Please only enter whole numbers from 1-100");
+    return;
+  }
   container.replaceChildren();
   generateGrid(gridSize);
   colourGrid();
