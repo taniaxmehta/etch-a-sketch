@@ -7,7 +7,8 @@
 }
 
 .cell {
-  background-color: white;
+  background-color: rgb(255 255 255 / 0);
   border: 2px solid pink;
   flex: 0 0 1/16;
+  opacity: 10;
 }
